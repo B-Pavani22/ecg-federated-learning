@@ -1,0 +1,26 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ray_tmp/
+
+# Node / React
+node_modules/
+app/frontend/build/
+
+# Local DB & env secrets
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Large generated datasets (regenerate with scripts)
+data/processed/
+data/raw/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

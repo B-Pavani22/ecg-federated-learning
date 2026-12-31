@@ -1,0 +1,85 @@
+# =============================================================================
+# label_map.yaml
+# Maps dataset-specific diagnosis codes to a unified 9-class label set.
+# Sources: SNOMED-CT codes, SCP codes, CPSC integer labels.
+#
+# RARE CLASSES (marked rare: true) are defined as those with <5% prevalence
+# in at least 2 of 3 hospital datasets. These are the clinical priority targets.
+# =============================================================================
+
+unified_classes:
+  - id: 0
+    name: "NSR"
+    description: "Normal Sinus Rhythm"
+    rare: false
+    scp_codes: ["NORM", "SR"]
+    snomed_codes: ["426783006"]
+    cpsc_codes: [1]           # Normal
+
+  - id: 1
+    name: "AF"
+    description: "Atrial Fibrillation"
+    rare: false
+    scp_codes: ["AFIB", "AF"]
+    snomed_codes: ["164889003", "164890007"]
+    cpsc_codes: [2]
+
+  - id: 2
+    name: "I-AVB"
+    description: "First-degree AV Block"
+    rare: true                 # <5% in CPSC and Georgia
+    scp_codes: ["1AVB", "AVB1"]
+    snomed_codes: ["270492004", "164947007"]
+    cpsc_codes: [3]
+
+  - id: 3
+    name: "LBBB"
+    description: "Left Bundle Branch Block"
+    rare: true
+    scp_codes: ["LBBB", "LBB"]
+    snomed_codes: ["164909002", "59118001"]
+    cpsc_codes: [4]
+
+  - id: 4
+    name: "RBBB"
+    description: "Right Bundle Branch Block"
+    rare: false
+    scp_codes: ["RBBB", "RBB", "CRBBB", "IRBBB"]
+    snomed_codes: ["164909002", "713427006", "59118001"]
+    cpsc_codes: [5]
+
+  - id: 5
+    name: "PAC"
+    description: "Premature Atrial Contraction"
+    rare: true
+    scp_codes: ["PAC", "SVPB", "PACE"]
+    snomed_codes: ["284470004", "63593006"]
+    cpsc_codes: [6]
+
+  - id: 6
+    name: "PVC"
+    description: "Premature Ventricular Contraction"
+    rare: true
+    scp_codes: ["PVC", "VPB", "VEB"]
+    snomed_codes: ["164884008", "17338001"]
+    cpsc_codes: [7]
+
+  - id: 7
+    name: "STD"
+    description: "ST Depression"
+    rare: true
+    scp_codes: ["STD_", "ISTH", "LNGQT"]
+    snomed_codes: ["429622005", "164931005"]
+    cpsc_codes: [8]
+
+  - id: 8
+    name: "STE"
+    description: "ST Elevation"
+    rare: true
+    scp_codes: ["STE_", "AMI", "IMI", "ALMI", "INJAS", "LMI"]
+    snomed_codes: ["164930006", "57054005"]
+    cpsc_codes: [9]
+
+# Classes marked rare: true → I-AVB, LBBB, PAC, PVC, STD, STE (6 of 9 classes)
+# These will receive extra weight in the class-balanced loss.
+rare_class_ids: [2, 3, 5, 6, 7, 8]

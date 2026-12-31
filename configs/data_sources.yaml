@@ -1,0 +1,39 @@
+# =============================================================================
+# data_sources.yaml
+# Kaggle dataset slugs for each hospital client.
+# Override any slug by setting the corresponding environment variable:
+#   HOSPITAL_A_SLUG, HOSPITAL_B_SLUG, HOSPITAL_C_SLUG
+# =============================================================================
+
+hospitals:
+  hospital_a:
+    name: "PTB-XL 12-lead ECG Database"
+    kaggle_slug: "khyeh0/ptb-xl-a-large-publicly-available-electrocardiography"
+    # Alternative slugs to try if primary fails:
+    fallback_slugs:
+      - "bjoernjostein/ptb-xl-electrocardiography-dataset"
+      - "shayanfazeli/heartbeat"
+    local_cache_dir: "data/raw/hospital_a"
+    file_format: "wfdb"          # .hea + .mat or .dat
+    label_field: "scp_codes"
+    id_field: "ecg_id"
+
+  hospital_b:
+    name: "CPSC 2018 12-lead ECG Challenge"
+    kaggle_slug: "bjoernjostein/china-physiological-signal-challenge-in-2018"
+    fallback_slugs:
+      - "cpsc2018/cpsc2018-ecg-challenge"
+    local_cache_dir: "data/raw/hospital_b"
+    file_format: "wfdb"          # .hea + .mat
+    label_field: "diagnosis"
+    id_field: "record_id"
+
+  hospital_c:
+    name: "Georgia 12-lead ECG Challenge Database"
+    kaggle_slug: "bjoernjostein/georgia-12-lead-ecg-challenge-database"
+    fallback_slugs:
+      - "georgiaecg/georgia-12-lead-ecg-challenge"
+    local_cache_dir: "data/raw/hospital_c"
+    file_format: "wfdb"          # .hea + .mat
+    label_field: "diagnosis"
+    id_field: "record_id"
